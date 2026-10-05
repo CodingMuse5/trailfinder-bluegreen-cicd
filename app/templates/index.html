@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find a trail</h1>
+  <p>Search by name, region or anything in the description.</p>
+  <form class="search" method="get" action="{{ url_for('index') }}" data-testid="search-form">
+    <input type="search" name="q" value="{{ query }}" placeholder="e.g. lake, coastline"
+           aria-label="Search trails" data-testid="search-input">
+    <select name="difficulty" aria-label="Difficulty" data-testid="difficulty-select">
+      <option value="">Any difficulty</option>
+      {% for d in difficulties %}
+      <option value="{{ d }}" {% if d == difficulty %}selected{% endif %}>{{ d|capitalize }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" data-testid="search-button">Search</button>
+  </form>
+</section>
+
+<p class="result-count" data-testid="result-count">{{ trails|length }} trail{{ '' if trails|length == 1 else 's' }} found</p>
+
+{% if trails %}
+<ul class="trail-grid">
+  {% for trail in trails %}
+  <li class="trail-card" data-testid="trail-card">
+    <a href="{{ url_for('trail_detail', slug=trail.slug) }}" data-testid="trail-link">
+      <span class="badge badge-{{ trail.difficulty }}" data-testid="trail-difficulty">{{ trail.difficulty }}</span>
+      <h2 data-testid="trail-name">{{ trail.name }}</h2>
+      <p class="region">{{ trail.region }}</p>
+      <p class="stats">{{ trail.distance_km }} km · {{ trail.elevation_m }} m gain</p>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty" data-testid="no-results">No trails match your search. Try another word.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Feedback · TrailFinder{% endblock %}
+{% block content %}
+<h1>Send feedback</h1>
+<p>Found a closed trail or a wrong distance? Tell us.</p>
+
+{% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+  <p class="alert-success" data-testid="feedback-success">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form class="feedback-form" method="post" action="{{ url_for('feedback') }}" data-testid="feedback-form" novalidate>
+  <label>Name
+    <input type="text" name="name" value="{{ form.get('name', '') }}" data-testid="feedback-name">
+  </label>
+  {% if errors.name %}<p class="field-error" data-testid="error-name">{{ errors.name }}</p>{% endif %}
+
+  <label>Email
+    <input type="email" name="email" value="{{ form.get('email', '') }}" data-testid="feedback-email">
+  </label>
+  {% if errors.email %}<p class="field-error" data-testid="error-email">{{ errors.email }}</p>{% endif %}
+
+  <label>Message
+    <textarea name="message" rows="5" data-testid="feedback-message">{{ form.get('message', '') }}</textarea>
+  </label>
+  {% if errors.message %}<p class="field-error" data-testid="error-message">{{ errors.message }}</p>{% endif %}
+
+  <button type="submit" data-testid="feedback-submit">Send</button>
+</form>
+{% endblock %}

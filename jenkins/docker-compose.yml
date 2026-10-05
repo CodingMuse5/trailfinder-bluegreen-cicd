@@ -1,0 +1,15 @@
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    # root is needed to use the mounted docker.sock. Fine for a local demo, not for a shared server.
+    user: root
+    ports:
+      - "8081:8080"   # Jenkins UI -> http://localhost:8081  (the app itself uses 8080)
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

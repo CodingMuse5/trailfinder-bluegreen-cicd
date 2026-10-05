@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TrailFinder{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="{{ url_for('index') }}" data-testid="logo">⛰ TrailFinder</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Trails</a>
+      <a href="{{ url_for('feedback') }}" data-testid="nav-feedback">Feedback</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <span>Find your next hike.</span>
+    {# Version/color change every deploy, so visual tests hide them (data-visual-ignore). #}
+    <span class="build-info" data-testid="build-info" data-visual-ignore>
+      v{{ app_version }} · <span class="color-dot color-{{ app_color }}"></span>{{ app_color }}
+    </span>
+  </footer>
+</body>
+</html>

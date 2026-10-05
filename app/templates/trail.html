@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ trail.name }} · TrailFinder{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}" data-testid="back-link">← All trails</a>
+<article class="trail-detail">
+  <span class="badge badge-{{ trail.difficulty }}">{{ trail.difficulty }}</span>
+  <h1 data-testid="trail-title">{{ trail.name }}</h1>
+  <p class="region">{{ trail.region }}</p>
+  <dl class="facts">
+    <div><dt>Distance</dt><dd data-testid="trail-distance">{{ trail.distance_km }} km</dd></div>
+    <div><dt>Elevation gain</dt><dd>{{ trail.elevation_m }} m</dd></div>
+    <div><dt>Difficulty</dt><dd>{{ trail.difficulty|capitalize }}</dd></div>
+  </dl>
+  <p class="description">{{ trail.description }}</p>
+</article>
+{% endblock %}

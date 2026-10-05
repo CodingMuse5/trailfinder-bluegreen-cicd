@@ -1,0 +1,78 @@
+"""In-memory trail data. Small on purpose, so the focus stays on the pipeline."""
+
+DIFFICULTIES = ("easy", "moderate", "hard")
+
+TRAILS = [
+    {
+        "slug": "mirror-lake-loop",
+        "name": "Mirror Lake Loop",
+        "region": "Pine Valley",
+        "difficulty": "easy",
+        "distance_km": 4.2,
+        "elevation_m": 80,
+        "description": "A flat loop around a calm lake. Great for beginners and sunrise photos.",
+    },
+    {
+        "slug": "eagle-ridge-trail",
+        "name": "Eagle Ridge Trail",
+        "region": "Stone Hills",
+        "difficulty": "hard",
+        "distance_km": 12.5,
+        "elevation_m": 940,
+        "description": "Steep switchbacks up to a rocky ridge with wide views of the valley.",
+    },
+    {
+        "slug": "fern-creek-path",
+        "name": "Fern Creek Path",
+        "region": "Pine Valley",
+        "difficulty": "easy",
+        "distance_km": 3.1,
+        "elevation_m": 45,
+        "description": "A shaded walk along a small creek, full of ferns and wooden bridges.",
+    },
+    {
+        "slug": "sunset-point",
+        "name": "Sunset Point",
+        "region": "Coastline",
+        "difficulty": "moderate",
+        "distance_km": 6.8,
+        "elevation_m": 310,
+        "description": "Climbs through grassland to a cliff-top viewpoint over the sea.",
+    },
+    {
+        "slug": "hidden-falls",
+        "name": "Hidden Falls",
+        "region": "Stone Hills",
+        "difficulty": "moderate",
+        "distance_km": 8.0,
+        "elevation_m": 420,
+        "description": "Forest trail that ends at a tall waterfall tucked inside a canyon.",
+    },
+    {
+        "slug": "granite-summit",
+        "name": "Granite Summit",
+        "region": "High Peaks",
+        "difficulty": "hard",
+        "distance_km": 15.3,
+        "elevation_m": 1250,
+        "description": "A full-day climb to the highest summit in the area. Start early.",
+    },
+    {
+        "slug": "meadow-lake-walk",
+        "name": "Meadow Lake Walk",
+        "region": "High Peaks",
+        "difficulty": "easy",
+        "distance_km": 5.0,
+        "elevation_m": 120,
+        "description": "Wildflower meadows and a small alpine lake at the end.",
+    },
+    {
+        "slug": "lighthouse-trail",
+        "name": "Lighthouse Trail",
+        "region": "Coastline",
+        "difficulty": "moderate",
+        "distance_km": 7.4,
+        "elevation_m": 260,
+        "description": "Follows the coast past rock pools to an old white lighthouse.",
+    },
+]
