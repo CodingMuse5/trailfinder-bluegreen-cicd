@@ -16,7 +16,7 @@ VIEWPORTS = {"desktop": (1280, 800), "mobile": (390, 844)}
 
 def make_driver(width, height):
     options = webdriver.ChromeOptions()
-    #options.add_argument("--headless=new")
+    options.add_argument("--headless=new")
     options.add_argument(f"--window-size={width},{height}")
     options.add_argument("--hide-scrollbars")
     options.add_argument("--force-device-scale-factor=1")
