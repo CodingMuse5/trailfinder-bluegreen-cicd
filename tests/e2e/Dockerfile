@@ -5,4 +5,4 @@ WORKDIR /tests
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["pytest", "-v", "--junitxml=reports/junit-ui.xml"]
+CMD ["python", "-m", "pytest", "-v", "--junitxml=reports/junit-ui.xml"]

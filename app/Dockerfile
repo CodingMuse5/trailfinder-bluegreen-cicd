@@ -9,7 +9,7 @@ COPY . .
 # ---- test: used by Jenkins to run unit tests (docker build --target test) ----
 FROM base AS test
 RUN pip install --no-cache-dir -r requirements-dev.txt
-CMD ["pytest", "-v", "tests", "--junitxml=/app/reports/junit-unit.xml"]
+CMD ["python", "-m", "pytest", "-v", "tests", "--junitxml=/app/reports/junit-unit.xml"]
 
 # ---- runtime: the image that actually gets deployed ----
 FROM base AS runtime
